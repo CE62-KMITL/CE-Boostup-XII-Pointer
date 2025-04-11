@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 go build -o pocketbase
 
 FROM alpine:3.20 AS runtime
 
-RUN apk --no-cache add ca-certificates tzdata curl && rm -rf /var/cache/apk/*
+RUN apk add --update --no-cache ca-certificates tzdata curl
 
 WORKDIR /app
 
